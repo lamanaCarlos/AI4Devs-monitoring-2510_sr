@@ -31,34 +31,15 @@ variable "datadog_app_key" {
   type        = string
 }
 
-# Política de IAM para permitir a Datadog acceder a CloudWatch
-resource "aws_iam_policy" "datadog_policy" {
-  name        = "DatadogPolicy"
-  description = "Política para permitir a Datadog acceder a CloudWatch"
-  policy      = jsonencode({
-    "Version": "2012-10-17",
-    "Statement": [
-      {
-        "Effect": "Allow",
-        "Action": [
-          "cloudwatch:GetMetricData",
-          "cloudwatch:ListMetrics",
-          "ec2:DescribeInstances",
-          "logs:DescribeLogGroups",
-          "logs:DescribeLogStreams",
-          "logs:GetLogEvents",
-          "logs:FilterLogEvents",
-          "tag:GetResources",
-          "tag:GetTagKeys",
-          "tag:GetTagValues"
-        ],
-        "Resource": "*"
-      }
-    ]
-  })
+# Cuenta AWS (12 dígitos); se usa en la integración AWS-Datadog
+variable "aws_account_id" {
+  description = "ID de la cuenta AWS (12 dígitos)"
+  type        = string
 }
 
-# Obtener los nombres de las instancias EC2 automáticamente
+# Las políticas IAM para Datadog están en datadog_aws_integration.tf (role asumido por Datadog).
+
+# Obtener las instancias EC2 en ejecución (usado por el dashboard)
 data "aws_instances" "all" {
   filter {
     name   = "instance-state-name"

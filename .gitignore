@@ -6,7 +6,10 @@
 **/prompts_master.md
 
 **/.terraform/
-**/.terraform.lock.hcl  
+**/.terraform.lock.hcl
+**/terraform.tfvars
+**/tf/terraform.tfstate
+**/tf/terraform.tfstate.backup  
 
 # other dependencies
 **/.pnp

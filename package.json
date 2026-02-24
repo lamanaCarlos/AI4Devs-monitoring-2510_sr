@@ -5,7 +5,7 @@
   "prisma": {
     "schema": "backend/prisma/schema.prisma"
   },
-  "devDependencies": {
+  "scripts":{"test:tf":"node tf/validate-tf-config.js","validate:tf":"node tf/validate-tf-config.js"},"devDependencies": {
     "@types/cypress": "^1.1.3",
     "@types/node": "^20.14.2",
     "cypress": "^13.11.0",

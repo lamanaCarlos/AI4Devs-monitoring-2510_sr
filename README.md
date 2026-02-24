@@ -21,6 +21,7 @@ This project is a full-stack application with a React frontend and an Express ba
   - `build/`: Contains the production-ready build of the frontend.
 - `.env`: Contains the environment variables.
 - `docker-compose.yml`: Contains the Docker Compose configuration to manage your application's services.
+- `tf/`: Terraform configuration for AWS (EC2, S3, IAM) and Datadog (integration, dashboard). See [PLAN_EJERCICIO_DATADOG.md](./PLAN_EJERCICIO_DATADOG.md) and the section below on infrastructure.
 - `README.md`: This file contains information about the project and instructions on how to run it.
 
 ## Project Structure
@@ -49,6 +50,12 @@ You can find more information about good practices in the [good practices guide]
 The specifications for all API endpoints are in [api-spec.yaml](./backend/api-spec.yaml).
 
 The description and diagram of the data model are in [ModeloDatos.md](./backend/ModeloDatos.md).
+
+### Infrastructure (Terraform and Datadog)
+
+The `tf/` directory contains Terraform for deploying the app to AWS (EC2 backend/frontend, S3, IAM) and for Datadog (AWS integration, agent on EC2, dashboard). For a **test environment** use mock values: copy `tf/terraform.tfvars.example` to `tf/terraform.tfvars` and run `terraform init` and `terraform plan`. For **real deployment**, replace the values in `terraform.tfvars` with your AWS account ID and Datadog API/App keys (never commit `terraform.tfvars`). Full step-by-step plan: [PLAN_EJERCICIO_DATADOG.md](./PLAN_EJERCICIO_DATADOG.md).
+
+**Run configuration checks (no Terraform required):** From the project root, run `npm run test:tf` or `npm run validate:tf` to validate Terraform-related files and user_data scripts (variables, no hardcoded secrets, dashboard and integration structure).
 
 ## First steps
 

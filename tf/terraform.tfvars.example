@@ -1,0 +1,16 @@
+# ---------------------------------------------------------------------------
+# Entorno de prueba: usar valores MOCK para terraform validate y plan.
+# Para producción/real: copiar a terraform.tfvars y sustituir por valores reales.
+# Nunca hagas commit de terraform.tfvars (está en .gitignore).
+# ---------------------------------------------------------------------------
+
+# Cuenta AWS (12 dígitos). Mock: 123456789012. Real: tu AWS Account ID.
+aws_account_id = "123456789012"
+
+# Misma API Key para el provider Terraform y para el agente Datadog en EC2.
+# Mock: placeholders. Real: https://app.us5.datadoghq.com/organization-settings/api-keys
+datadog_api_key = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# Application Key (solo para el provider; crear dashboards, integración AWS).
+# Mock: placeholders. Real: https://app.us5.datadoghq.com/organization-settings/application-keys
+datadog_app_key = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
